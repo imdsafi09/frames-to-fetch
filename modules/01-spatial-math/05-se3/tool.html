@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transform Tree · Lesson 1.5</title>
+  <link rel="stylesheet" href="../../../assets/css/tool.css">
+  <style>
+    .chart { width: 100%; height: 120px; display: block; background: var(--paper-2); border-radius: 8px; margin: .4rem 0; }
+    .pick { display: grid; grid-template-columns: auto 1fr; gap: .35rem .6rem; align-items: center; font-size: .86rem; margin: .4rem 0; }
+    .pick select { font: inherit; padding: .2rem .3rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
+    .tree { font-family: var(--mono); font-size: .78rem; line-height: 1.55; background: var(--paper-2); border-radius: 8px; padding: .45rem .6rem; margin: .4rem 0; white-space: pre; overflow-x: auto; }
+    .tree .on { color: #b4621b; font-weight: 700; }
+    .tree .end { background: #fff4d6; border-radius: 3px; }
+    .tree .st { color: var(--ink-3); }
+    .chain { font-size: .9rem; line-height: 2; margin: .3rem 0; }
+    .chain .inv { color: #b3261e; }
+  </style>
+</head>
+<body>
+  <div class="tool">
+    <header class="tool-head">
+      <h1>Transform Tree</h1>
+      <div id="tabs"></div>
+      <span class="hint">Drag to orbit · scroll to zoom</span>
+    </header>
+    <div class="tool-body">
+      <div class="stage-wrap">
+        <canvas id="stage" aria-label="Interactive 3D view of a robot's frames"></canvas>
+        <div class="stage-caption" id="caption"></div>
+      </div>
+      <aside class="panel" id="panel"></aside>
+    </div>
+  </div>
+  <script type="module" src="tool.js"></script>
+</body>
+</html>

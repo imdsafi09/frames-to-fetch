@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swarm Lab · Lesson 14.3</title>
+  <link rel="stylesheet" href="../../../assets/css/tool.css">
+  <style>
+    .chart { width: 100%; height: 130px; display: block; background: var(--paper-2); border-radius: 8px; margin: .4rem 0; }
+    .key { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .78rem; color: var(--ink-2); margin: .3rem 0; }
+    .key i { display: inline-block; width: .9rem; height: .3rem; border-radius: 2px; margin-right: .3rem; vertical-align: 2px; }
+  </style>
+</head>
+<body>
+  <div class="tool">
+    <header class="tool-head">
+      <h1>Swarm Lab</h1>
+      <div id="tabs"></div>
+      <span class="hint" id="hint"></span>
+    </header>
+    <div class="tool-body">
+      <div class="stage-wrap">
+        <canvas id="stage" aria-label="Interactive lab for multi-robot systems: robots running consensus over a radio disk graph, with range, algebraic connectivity and groups; robots swapping across a circle with velocity obstacles or reciprocal velocity obstacles; and robots in a warehouse planned independently or with prioritized planning in space and time"></canvas>
+        <div class="stage-caption" id="caption"></div>
+      </div>
+      <aside class="panel" id="panel"></aside>
+    </div>
+  </div>
+  <script type="module" src="tool.js"></script>
+</body>
+</html>

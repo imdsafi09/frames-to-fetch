@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quaternion Lab · Lesson 1.4</title>
+  <link rel="stylesheet" href="../../../assets/css/tool.css">
+  <style>
+    .chart { width: 100%; height: 120px; display: block; background: var(--paper-2); border-radius: 8px; margin: .4rem 0; }
+    .dials { width: 100%; height: 132px; display: block; margin: .2rem 0; }
+    .qbars { display: grid; grid-template-columns: 1.6rem 1fr 3.6rem; gap: .25rem .5rem; align-items: center; font-family: var(--mono); font-size: .82rem; margin: .4rem 0; }
+    .qbars .bar { position: relative; height: 12px; background: var(--paper-2); border-radius: 3px; }
+    .qbars .bar::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: #9aa2ad; }
+    .qbars .bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+    .qbars output { text-align: right; }
+    .viewfinder { width: 100%; height: 130px; display: block; background: #1b1f24; border-radius: 8px; margin: .4rem 0; }
+  </style>
+</head>
+<body>
+  <div class="tool">
+    <header class="tool-head">
+      <h1>Quaternion Lab</h1>
+      <div id="tabs"></div>
+      <span class="hint">Shift-drag or right-drag to orbit · scroll to zoom</span>
+    </header>
+    <div class="tool-body">
+      <div class="stage-wrap">
+        <canvas id="stage" aria-label="Interactive 3D view"></canvas>
+        <div class="stage-caption" id="caption"></div>
+      </div>
+      <aside class="panel" id="panel"></aside>
+    </div>
+  </div>
+  <script type="module" src="tool.js"></script>
+</body>
+</html>

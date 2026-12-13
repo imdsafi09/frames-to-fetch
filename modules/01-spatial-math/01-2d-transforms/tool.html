@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frame Explorer · Lesson 1.1</title>
+  <link rel="stylesheet" href="../../../assets/css/tool.css">
+</head>
+<body>
+  <div class="tool">
+    <header class="tool-head">
+      <h1>Frame Explorer</h1>
+      <div id="tabs"></div>
+      <span class="hint">Drag the handles · drag the background to pan · scroll to zoom</span>
+    </header>
+    <div class="tool-body">
+      <div class="stage-wrap">
+        <canvas id="stage" aria-label="Interactive drawing of coordinate frames"></canvas>
+        <div class="stage-caption" id="caption"></div>
+      </div>
+      <aside class="panel" id="panel"></aside>
+    </div>
+  </div>
+  <script type="module" src="tool.js"></script>
+</body>
+</html>

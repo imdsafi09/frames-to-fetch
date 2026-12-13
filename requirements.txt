@@ -1,0 +1,12 @@
+# Parts I-II (Modules 0-4)
+numpy>=1.24
+matplotlib>=3.7
+pytest>=7.4
+
+# Module 5 (Lesson 5.4: physics engines)
+mujoco>=3.0
+
+# Added as later modules arrive:
+# scipy        (Modules 5-7: integration, optimisation)
+# pybullet     (Module 5+: physics simulation)
+# opencv-python (Module 12: perception)

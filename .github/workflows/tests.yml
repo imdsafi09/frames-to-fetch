@@ -1,0 +1,33 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      # The exercise stubs are meant to fail until a learner fills them in,
+      # so CI runs the same tests against the reference solutions.
+      - name: Exercise tests (against solutions)
+        env:
+          ROBOCOURSE_CHECK_SOLUTIONS: "1"
+          MPLBACKEND: Agg
+        run: pytest
+
+      - name: Simulation smoke tests
+        env:
+          MPLBACKEND: Agg
+        run: |
+          for sim in modules/*/*/sim/*_sim.py; do
+            echo "::group::$sim"
+            python "$sim" --headless
+            echo "::endgroup::"
+          done

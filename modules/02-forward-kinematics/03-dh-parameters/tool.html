@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DH Lab · Lesson 2.3</title>
+  <link rel="stylesheet" href="../../../assets/css/tool.css">
+  <style>
+    table.dh { border-collapse: collapse; width: 100%; font-size: .8rem; margin: .4rem 0; table-layout: fixed; }
+    table.dh th:first-child { width: 1.3rem; }
+    table.dh th { font-weight: 600; color: var(--ink-2); text-align: center; padding: .15rem .2rem; border-bottom: 1px solid var(--line); font-family: "Times New Roman", Georgia, serif; font-size: .95rem; }
+    table.dh td { text-align: center; padding: .12rem .2rem; font-family: var(--mono); }
+    table.dh td:first-child { color: var(--ink-3); }
+    table.dh input { width: 100%; box-sizing: border-box; font: inherit; font-size: .78rem; padding: .1rem .2rem; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); text-align: right; }
+    table.dh input::-webkit-inner-spin-button, table.dh input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    table.dh input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+    table.dh td.var { color: #b4621b; font-weight: 600; }
+    table.dh td.cur { background: #fff4d6; border-radius: 4px; }
+    table.dh td.cur input { background: #fff4d6; }
+    table.dh td.shift { background: #efe7fb; }
+    table.dh td.zero { color: var(--ink-3); }
+    .twotab { display: grid; grid-template-columns: 1fr; gap: .2rem; }
+    .twotab h3 { font-size: .78rem; margin: .2rem 0; color: var(--ink-2); font-weight: 600; }
+    .stepinfo { font-size: .86rem; line-height: 1.45; min-height: 3.9em; background: var(--paper-2); border-radius: 8px; padding: .45rem .6rem; margin: .4rem 0; }
+    .stepinfo b.k { font-family: var(--mono); color: #b4621b; }
+    .small { font-size: .8rem !important; color: var(--ink-3) !important; }
+  </style>
+</head>
+<body>
+  <div class="tool">
+    <header class="tool-head">
+      <h1>DH Lab</h1>
+      <div id="tabs"></div>
+      <span class="hint">Drag to orbit · scroll to zoom</span>
+    </header>
+    <div class="tool-body">
+      <div class="stage-wrap">
+        <canvas id="stage" aria-label="Interactive 3D view of a robot arm and its DH frames"></canvas>
+        <div class="stage-caption" id="caption"></div>
+      </div>
+      <aside class="panel" id="panel"></aside>
+    </div>
+  </div>
+  <script type="module" src="tool.js"></script>
+</body>
+</html>

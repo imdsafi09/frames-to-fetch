@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PoE Lab · Lesson 2.4</title>
+  <link rel="stylesheet" href="../../../assets/css/tool.css">
+  <style>
+    table.sx { border-collapse: collapse; width: 100%; font-size: .76rem; margin: .4rem 0; table-layout: fixed; }
+    table.sx th { font-weight: 600; color: var(--ink-2); padding: .15rem .1rem; border-bottom: 1px solid var(--line); font-family: "Times New Roman", Georgia, serif; font-size: .9rem; }
+    table.sx th:first-child { width: 1.4rem; }
+    table.sx td { text-align: right; padding: .1rem .15rem; font-family: var(--mono); }
+    table.sx td:first-child { color: var(--ink-3); text-align: center; }
+    table.sx td.w { color: #6a3fb5; }
+    table.sx td.v { color: #b4621b; }
+    table.sx tr.act td { background: #fff4d6; }
+    table.sx td.ch { background: #fde2e0; }
+    .prod { font-size: 1.02rem; line-height: 2; font-family: "Times New Roman", Georgia, serif; margin: .3rem 0; }
+    .prod span { padding: .05rem .15rem; border-radius: 4px; }
+    .prod span.act { background: #fff4d6; outline: 1px solid #e8b04b; }
+    .prod span.done { color: #1d6a33; }
+    .prod sup { font-size: .7em; }
+    .chart { width: 100%; height: 110px; display: block; background: var(--paper-2); border-radius: 8px; margin: .3rem 0; }
+    .small { font-size: .8rem !important; color: var(--ink-3) !important; }
+  </style>
+</head>
+<body>
+  <div class="tool">
+    <header class="tool-head">
+      <h1>PoE Lab</h1>
+      <div id="tabs"></div>
+      <span class="hint">Drag to orbit · scroll to zoom</span>
+    </header>
+    <div class="tool-body">
+      <div class="stage-wrap">
+        <canvas id="stage" aria-label="Interactive 3D view of screw axes and a robot arm"></canvas>
+        <div class="stage-caption" id="caption"></div>
+      </div>
+      <aside class="panel" id="panel"></aside>
+    </div>
+  </div>
+  <script type="module" src="tool.js"></script>
+</body>
+</html>

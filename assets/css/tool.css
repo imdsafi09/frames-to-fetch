@@ -1,0 +1,94 @@
+/* Shared layout for interactive tools: canvas on the left, control panel on the right. */
+@import url("course.css");
+
+html, body { height: 100%; }
+body { font-size: 15px; line-height: 1.5; background: var(--paper); }
+
+.tool { display: flex; flex-direction: column; height: 100vh; min-height: 560px; }
+
+.tool-head {
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+  padding: .6rem 1rem; border-bottom: 1px solid var(--line);
+}
+.tool-head h1 { font-size: 1rem; margin: 0; font-weight: 650; }
+.tool-head .hint { color: var(--ink-3); font-size: .85rem; margin-left: auto; }
+
+.tabs { display: flex; gap: .25rem; background: var(--paper-2); padding: .2rem; border-radius: 9px; }
+.tabs button {
+  border: 0; background: none; font: inherit; font-size: .88rem; color: var(--ink-2);
+  padding: .3rem .75rem; border-radius: 7px; cursor: pointer;
+}
+.tabs button[aria-selected="true"] { background: var(--paper); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+
+.tool-body { flex: 1; display: grid; grid-template-columns: 1fr 23rem; min-height: 0; }
+.stage-wrap > canvas { width: 100%; height: 100%; display: block; min-height: 340px; }
+.stage-wrap { position: relative; min-width: 0; min-height: 0; }
+.stage-caption {
+  position: absolute; left: .75rem; top: .6rem; max-width: 26rem;
+  font-size: .85rem; color: var(--ink-2); background: rgba(255,255,255,.88);
+  padding: .35rem .6rem; border-radius: 8px; pointer-events: none;
+}
+
+.panel { border-left: 1px solid var(--line); overflow-y: auto; padding: .9rem 1rem 1.25rem; background: #fcfcfd; }
+.panel h2 { font-size: .75rem; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); margin: 1.1rem 0 .5rem; border: 0; padding: 0; }
+.panel h2:first-child { margin-top: 0; }
+.panel p { margin: .4rem 0; color: var(--ink-2); font-size: .88rem; }
+.panel .note { font-size: .84rem; color: var(--ink-2); background: var(--paper-2); border-radius: 8px; padding: .5rem .65rem; }
+.panel .note.good { background: #e9f6ec; color: #1d6a33; }
+.panel .note.warn { background: #fdf0e6; color: #8a4a12; }
+
+.slider { display: grid; grid-template-columns: 2.6rem 1fr 4rem; align-items: center; gap: .5rem; margin: .3rem 0; }
+.slider-label { font-style: italic; font-weight: 600; }
+.slider input { width: 100%; accent-color: var(--accent); }
+.slider output { font-family: var(--mono); font-size: .82rem; text-align: right; color: var(--ink-2); }
+
+.toggle { display: flex; gap: .5rem; align-items: center; font-size: .88rem; margin: .3rem 0; cursor: pointer; }
+.btn-row { display: flex; gap: .4rem; flex-wrap: wrap; margin: .5rem 0; }
+.btn {
+  font: inherit; font-size: .85rem; padding: .35rem .7rem; border-radius: 7px;
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer;
+}
+.btn:hover { border-color: #c9ced6; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: white; }
+.btn:disabled { opacity: .5; cursor: default; }
+
+/* equations built from HTML matrices */
+.eq { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; margin: .45rem 0; font-size: .92rem; }
+.eq .op { color: var(--ink-3); }
+.sym { white-space: nowrap; font-family: "Times New Roman", Georgia, serif; font-size: 1.1rem; }
+.sym sup, .sym sub { font-size: .65em; font-family: var(--font); font-style: normal; }
+.sym sup { vertical-align: .7em; margin-right: 1px; }
+.mat { display: inline-block; position: relative; padding: 0 .3rem; }
+.mat::before, .mat::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: .3rem;
+  border: 1.5px solid var(--ink);
+}
+.mat::before { left: 0; border-right: 0; }
+.mat::after { right: 0; border-left: 0; }
+.mat table { border-collapse: collapse; }
+.mat td { font-family: var(--mono); font-size: .8rem; padding: .05rem .35rem; text-align: right; min-width: 3.2rem; }
+.mat td.r { color: #6a3fb5; }
+.mat td.t { color: #b4621b; }
+.mat td.h { color: var(--ink-3); }
+.mat td.cx { color: var(--x); }
+.mat td.cy { color: var(--y); }
+.mat td.cz { color: var(--z); }
+.mat td.hl { background: #fff4d6; border-radius: 3px; }
+.seg { display: inline-flex; background: var(--paper-2); border-radius: 8px; padding: .15rem; gap: .15rem; }
+.seg button { border: 0; background: none; font: inherit; font-size: .82rem; padding: .2rem .6rem; border-radius: 6px; cursor: pointer; color: var(--ink-2); }
+.seg button[aria-pressed="true"] { background: var(--paper); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.stats { font-family: var(--mono); font-size: .8rem; display: grid; grid-template-columns: auto 1fr 1fr; gap: .15rem .7rem; margin: .4rem 0; }
+.stats .hd { font-family: var(--font); font-weight: 600; color: var(--ink-2); }
+.stats .bad { color: #b3261e; font-weight: 600; }
+.stats .ok { color: #1d6a33; }
+.legend { display: flex; gap: .9rem; font-size: .78rem; color: var(--ink-2); margin: .2rem 0 .4rem; }
+.legend i { display: inline-block; width: .65rem; height: .65rem; border-radius: 2px; margin-right: .3rem; vertical-align: -1px; }
+
+@media (max-width: 860px) {
+  .tool { height: auto; }
+  .tool-body { grid-template-columns: 1fr; }
+  /* Fixed height, not vh: inside an auto-sizing iframe, vh grows with the iframe and never settles. */
+  .stage-wrap { height: 440px; }
+  .panel { border-left: 0; border-top: 1px solid var(--line); }
+  .tool-head .hint { display: none; }
+}

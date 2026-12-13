@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robotics: From Frames to Autonomy</title>
+  <meta name="description" content="An open robotics course with theory, interactive tools and Python simulations.">
+  <link rel="stylesheet" href="assets/css/course.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">Robotics: From Frames to Autonomy</a>
+    <span class="spacer"></span>
+    <a class="gh" href="SYLLABUS.md">Syllabus</a>
+  </header>
+
+  <section class="hero">
+    <h1>Robotics: From Frames to Autonomy</h1>
+    <p id="tagline">Theory, interactive tools and simulations, from coordinate frames to autonomous mobile manipulation.</p>
+    <div class="pillars">
+      <div class="pillar"><b>Theory</b><span>Derivations for engineering students, with a worked example after every key result.</span></div>
+      <div class="pillar"><b>Interactive tools</b><span>Drag, slide and break the idea in your browser. No install needed.</span></div>
+      <div class="pillar"><b>Simulation & exercises</b><span>Python simulations of real robot tasks, plus exercises that pytest checks for you.</span></div>
+    </div>
+  </section>
+
+  <main class="map" id="map"><p class="loading">Loading course map…</p></main>
+
+  <script type="module">
+    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const map = document.getElementById("map");
+    try {
+      const course = await (await fetch("assets/course.json")).json();
+      map.innerHTML = course.parts.map((part) => `
+        <section class="part">
+          <h2>${esc(part.title)}</h2>
+          <div class="modules">
+            ${part.modules.map((m) => `
+              <article class="module">
+                <h3><span class="num">${m.id}</span>${esc(m.title)}</h3>
+                <ol>
+                  ${m.lessons.map((l) => l.path
+                    ? `<li class="ready"><span class="id">${l.id}</span><a href="${l.path}">${esc(l.title)}</a><span class="tag">ready</span></li>`
+                    : `<li><span class="id">${l.id}</span><span>${esc(l.title)}</span></li>`).join("")}
+                </ol>
+              </article>`).join("")}
+          </div>
+        </section>`).join("");
+    } catch (err) {
+      map.innerHTML = `<p class="error">Could not load the course map. Serve this folder with <code>python -m http.server 8000</code> and open <code>http://localhost:8000</code>.</p>`;
+    }
+  </script>
+</body>
+</html>

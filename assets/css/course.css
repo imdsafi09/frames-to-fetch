@@ -1,0 +1,123 @@
+:root {
+  --ink: #1b1f24;
+  --ink-2: #4a525c;
+  --ink-3: #7b8490;
+  --paper: #ffffff;
+  --paper-2: #f5f6f8;
+  --line: #e2e5ea;
+  --accent: #2457d6;
+  --accent-soft: #e8eefc;
+  --x: #d63b3b;
+  --y: #2e9d4a;
+  --z: #2f6fd6;
+  --radius: 10px;
+  --prose: 46rem;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+/* ---------- top bar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 1rem;
+  padding: .7rem 1.25rem;
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  font-size: .92rem;
+}
+.topbar .brand { font-weight: 650; color: var(--ink); text-decoration: none; }
+.topbar .crumb { color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar .spacer { flex: 1; }
+.topbar a.gh { color: var(--ink-2); text-decoration: none; }
+
+/* ---------- home ---------- */
+.hero { max-width: 64rem; margin: 0 auto; padding: 4rem 1.25rem 2rem; }
+.hero h1 { font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.15; margin: 0 0 .75rem; letter-spacing: -.01em; }
+.hero p { font-size: 1.15rem; color: var(--ink-2); max-width: 40rem; margin: 0; }
+.pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin-top: 2rem; }
+.pillar { border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; background: var(--paper-2); }
+.pillar b { display: block; margin-bottom: .2rem; }
+.pillar span { color: var(--ink-2); font-size: .95rem; }
+
+.map { max-width: 64rem; margin: 0 auto; padding: 1rem 1.25rem 5rem; }
+.part h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); margin: 2.5rem 0 .75rem; }
+.modules { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 1rem; }
+.module { border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem 1.1rem; }
+.module h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+.module h3 .num { color: var(--ink-3); font-weight: 500; margin-right: .35rem; }
+.module ol { list-style: none; margin: 0; padding: 0; font-size: .93rem; }
+.module li { display: flex; gap: .5rem; padding: .18rem 0; color: var(--ink-3); }
+.module li .id { min-width: 2.4rem; font-variant-numeric: tabular-nums; }
+.module li.ready { color: var(--ink); }
+.module li.ready a { font-weight: 550; }
+.module li .tag { margin-left: auto; font-size: .72rem; padding: 0 .45rem; border-radius: 99px; align-self: center; }
+.module li.ready .tag { background: var(--accent-soft); color: var(--accent); }
+
+/* ---------- lesson ---------- */
+.lesson { max-width: var(--prose); margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+.lesson h1 { font-size: 2.1rem; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 1rem; }
+.lesson h2 { font-size: 1.45rem; margin: 2.6rem 0 .8rem; padding-top: .4rem; border-top: 1px solid var(--line); }
+.lesson h3 { font-size: 1.15rem; margin: 2rem 0 .6rem; }
+.lesson p, .lesson li { color: var(--ink); }
+.lesson blockquote {
+  margin: 1.25rem 0; padding: .6rem 1rem;
+  border-left: 3px solid var(--accent); background: var(--accent-soft);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.lesson blockquote p { margin: .3rem 0; }
+.lesson code { font-family: var(--mono); font-size: .88em; background: var(--paper-2); padding: .1em .35em; border-radius: 4px; }
+.lesson pre { background: #0f1419; color: #e6e9ee; padding: 1rem 1.1rem; border-radius: var(--radius); overflow-x: auto; font-size: .87rem; line-height: 1.5; }
+.lesson pre code { background: none; padding: 0; color: inherit; }
+.lesson table { border-collapse: collapse; width: 100%; font-size: .94rem; margin: 1rem 0; }
+.lesson th, .lesson td { border-bottom: 1px solid var(--line); padding: .45rem .6rem; text-align: left; vertical-align: top; }
+.lesson th { background: var(--paper-2); }
+.lesson details { border: 1px solid var(--line); border-radius: var(--radius); padding: .6rem 1rem; margin: .8rem 0; }
+.lesson details summary { cursor: pointer; font-weight: 550; }
+.lesson details[open] summary { margin-bottom: .4rem; }
+.lesson img { max-width: 100%; }
+.lesson .katex-display { overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
+
+/* embedded tool breaks out of the prose column */
+.tool-embed {
+  position: relative;
+  width: min(100vw - 2rem, 72rem);
+  margin: 1.75rem 0 .5rem 50%;
+  transform: translateX(-50%);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(20, 30, 50, .07);
+}
+.tool-embed iframe { display: block; width: 100%; border: 0; background: var(--paper); }
+.tool-embed .open-full {
+  position: absolute; right: .6rem; bottom: .5rem;
+  font-size: .78rem; background: rgba(255,255,255,.9); padding: .1rem .5rem; border-radius: 6px;
+}
+
+.pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: .95rem; }
+.pager a { text-decoration: none; }
+.pager small { display: block; color: var(--ink-3); }
+
+.loading, .error { color: var(--ink-3); padding: 3rem 0; }
+.error code { color: var(--x); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .lesson h1 { font-size: 1.7rem; }
+}

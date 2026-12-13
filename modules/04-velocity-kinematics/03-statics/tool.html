@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statics Lab · Lesson 4.3</title>
+  <link rel="stylesheet" href="../../../assets/css/tool.css">
+  <style>
+    .key { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .78rem; color: var(--ink-2); margin: .3rem 0; }
+    .key i { display: inline-block; width: .9rem; height: .3rem; border-radius: 2px; margin-right: .3rem; vertical-align: 2px; }
+    .bars { display: grid; grid-template-columns: 1.6rem 1fr 6.2rem; gap: .25rem .5rem; align-items: center; font-size: .78rem; margin: .4rem 0; }
+    .bars .rail { position: relative; height: .6rem; background: var(--paper-2); border-radius: 4px; border: 1px solid var(--line, #d6dae0); overflow: hidden; }
+    .bars .rail b { position: absolute; top: 0; bottom: 0; background: #2457d6; }
+    .bars .rail b.over { background: #d1242f; }
+    .bars .rail i { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: #9aa2ad; }
+    .bars .rail u { position: absolute; top: 0; bottom: 0; width: 1px; background: #d1242f; text-decoration: none; }
+    .bars span.v { text-align: right; font-variant-numeric: tabular-nums; }
+    .no { color: #d1242f; }
+  </style>
+</head>
+<body>
+  <div class="tool">
+    <header class="tool-head">
+      <h1>Statics Lab</h1>
+      <div id="tabs"></div>
+      <span class="hint" id="hint"></span>
+    </header>
+    <div class="tool-body">
+      <div class="stage-wrap">
+        <canvas id="stage" aria-label="Interactive statics: joint torques from a tip force, gravity holding torques and joint stiffness"></canvas>
+        <div class="stage-caption" id="caption"></div>
+      </div>
+      <aside class="panel" id="panel"></aside>
+    </div>
+  </div>
+  <script type="module" src="tool.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Simulation output
+*.gif
+*.mp4
+!assets/**/*.gif
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

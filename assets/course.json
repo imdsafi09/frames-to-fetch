@@ -1,0 +1,116 @@
+{
+  "title": "Robotics: From Frames to Autonomy",
+  "tagline": "Theory, interactive tools and simulations, from coordinate frames to autonomous mobile manipulation.",
+  "parts": [
+    {
+      "title": "Part I: Foundations",
+      "modules": [
+        { "id": "0", "title": "Orientation", "lessons": [
+          { "id": "0.1", "title": "What a robot is: sense, plan, act", "path": "modules/00-orientation/01-sense-plan-act/" },
+          { "id": "0.2", "title": "Toolchain setup", "path": "modules/00-orientation/02-toolchain/" },
+          { "id": "0.3", "title": "Numerical Python for robotics", "path": "modules/00-orientation/03-numerical-python/" }
+        ]},
+        { "id": "1", "title": "Spatial Representations", "lessons": [
+          { "id": "1.1", "title": "Coordinate frames and 2D rigid transforms", "path": "modules/01-spatial-math/01-2d-transforms/" },
+          { "id": "1.2", "title": "Rotations in 3D: SO(3)", "path": "modules/01-spatial-math/02-3d-rotations/" },
+          { "id": "1.3", "title": "Euler angles, gimbal lock, axis-angle", "path": "modules/01-spatial-math/03-euler-angles/" },
+          { "id": "1.4", "title": "Quaternions", "path": "modules/01-spatial-math/04-quaternions/" },
+          { "id": "1.5", "title": "Homogeneous transforms in 3D: SE(3)", "path": "modules/01-spatial-math/05-se3/" }
+        ]},
+        { "id": "2", "title": "Forward Kinematics", "lessons": [
+          { "id": "2.1", "title": "Joints, links and degrees of freedom", "path": "modules/02-forward-kinematics/01-dof/" },
+          { "id": "2.2", "title": "Planar serial arms", "path": "modules/02-forward-kinematics/02-planar-arms/" },
+          { "id": "2.3", "title": "Denavit–Hartenberg parameters", "path": "modules/02-forward-kinematics/03-dh-parameters/" },
+          { "id": "2.4", "title": "Product of exponentials", "path": "modules/02-forward-kinematics/04-product-of-exponentials/" }
+        ]},
+        { "id": "3", "title": "Inverse Kinematics", "lessons": [
+          { "id": "3.1", "title": "Analytic IK of a 2-link arm", "path": "modules/03-inverse-kinematics/01-analytic-ik/" },
+          { "id": "3.2", "title": "Numerical IK: Newton–Raphson", "path": "modules/03-inverse-kinematics/02-newton-raphson/" },
+          { "id": "3.3", "title": "Damped least squares and redundancy", "path": "modules/03-inverse-kinematics/03-damped-least-squares/" }
+        ]},
+        { "id": "4", "title": "Velocity Kinematics and Statics", "lessons": [
+          { "id": "4.1", "title": "The manipulator Jacobian", "path": "modules/04-velocity-kinematics/01-manipulator-jacobian/" },
+          { "id": "4.2", "title": "Singularities and manipulability", "path": "modules/04-velocity-kinematics/02-singularities/" },
+          { "id": "4.3", "title": "Statics: forces to joint torques", "path": "modules/04-velocity-kinematics/03-statics/" }
+        ]}
+      ]
+    },
+    {
+      "title": "Part II: Dynamics and Control",
+      "modules": [
+        { "id": "5", "title": "Dynamics", "lessons": [
+          { "id": "5.1", "title": "Rigid-body dynamics refresher", "path": "modules/05-dynamics/01-rigid-body-dynamics/" },
+          { "id": "5.2", "title": "Lagrangian dynamics", "path": "modules/05-dynamics/02-lagrangian-dynamics/" },
+          { "id": "5.3", "title": "Numerical integration", "path": "modules/05-dynamics/03-numerical-integration/" },
+          { "id": "5.4", "title": "Physics engines: PyBullet / MuJoCo", "path": "modules/05-dynamics/04-physics-engines/" }
+        ]},
+        { "id": "6", "title": "Control", "lessons": [
+          { "id": "6.1", "title": "Feedback and PID", "path": "modules/06-control/01-feedback-pid/" },
+          { "id": "6.2", "title": "State space, stability, LQR", "path": "modules/06-control/02-state-space-lqr/" },
+          { "id": "6.3", "title": "Joint-space control", "path": "modules/06-control/03-joint-space-control/" },
+          { "id": "6.4", "title": "Task-space and impedance control", "path": "modules/06-control/04-task-space-impedance/" }
+        ]},
+        { "id": "7", "title": "Trajectory Generation", "lessons": [
+          { "id": "7.1", "title": "Cubic and quintic polynomials", "path": "modules/07-trajectory/01-polynomials/" },
+          { "id": "7.2", "title": "Trapezoidal and S-curve profiles", "path": "modules/07-trajectory/02-velocity-profiles/" },
+          { "id": "7.3", "title": "Splines through waypoints", "path": "modules/07-trajectory/03-splines/" }
+        ]}
+      ]
+    },
+    {
+      "title": "Part III: Mobile Robots and Autonomy",
+      "modules": [
+        { "id": "8", "title": "Mobile Robot Kinematics", "lessons": [
+          { "id": "8.1", "title": "Differential drive", "path": "modules/08-mobile-kinematics/01-differential-drive/" },
+          { "id": "8.2", "title": "Car-like (bicycle) model", "path": "modules/08-mobile-kinematics/02-car-like/" },
+          { "id": "8.3", "title": "Odometry and dead reckoning", "path": "modules/08-mobile-kinematics/03-odometry/" },
+          { "id": "8.4", "title": "Pure pursuit and Stanley", "path": "modules/08-mobile-kinematics/04-path-following/" }
+        ]},
+        { "id": "9", "title": "Sensors and State Estimation", "lessons": [
+          { "id": "9.1", "title": "Sensor models and noise", "path": "modules/09-state-estimation/01-sensor-models/" },
+          { "id": "9.2", "title": "Bayes filter", "path": "modules/09-state-estimation/02-bayes-filter/" },
+          { "id": "9.3", "title": "Kalman filter", "path": "modules/09-state-estimation/03-kalman-filter/" },
+          { "id": "9.4", "title": "EKF and UKF", "path": "modules/09-state-estimation/04-ekf-ukf/" },
+          { "id": "9.5", "title": "Particle filters", "path": "modules/09-state-estimation/05-particle-filters/" }
+        ]},
+        { "id": "10", "title": "Mapping and SLAM", "lessons": [
+          { "id": "10.1", "title": "Occupancy grid mapping", "path": "modules/10-mapping-slam/01-occupancy-grids/" },
+          { "id": "10.2", "title": "Scan matching (ICP)", "path": "modules/10-mapping-slam/02-icp/" },
+          { "id": "10.3", "title": "EKF-SLAM", "path": "modules/10-mapping-slam/03-ekf-slam/" },
+          { "id": "10.4", "title": "Pose-graph SLAM", "path": "modules/10-mapping-slam/04-pose-graph-slam/" }
+        ]},
+        { "id": "11", "title": "Motion Planning", "lessons": [
+          { "id": "11.1", "title": "Configuration space", "path": "modules/11-motion-planning/01-configuration-space/" },
+          { "id": "11.2", "title": "Graph search: Dijkstra, A*", "path": "modules/11-motion-planning/02-graph-search/" },
+          { "id": "11.3", "title": "PRM, RRT, RRT*", "path": "modules/11-motion-planning/03-sampling-planners/" },
+          { "id": "11.4", "title": "Potential fields", "path": "modules/11-motion-planning/04-potential-fields/" },
+          { "id": "11.5", "title": "Dynamic Window Approach", "path": "modules/11-motion-planning/05-dynamic-window/" }
+        ]},
+        { "id": "12", "title": "Perception", "lessons": [
+          { "id": "12.1", "title": "Pinhole camera model", "path": "modules/12-perception/01-pinhole-camera/" },
+          { "id": "12.2", "title": "Camera calibration", "path": "modules/12-perception/02-camera-calibration/" },
+          { "id": "12.3", "title": "Features and visual odometry", "path": "modules/12-perception/03-features-vo/" },
+          { "id": "12.4", "title": "Depth sensing and point clouds", "path": "modules/12-perception/04-depth-point-clouds/" }
+        ]}
+      ]
+    },
+    {
+      "title": "Part IV: Advanced Topics",
+      "modules": [
+        { "id": "13", "title": "Advanced Control and Learning", "lessons": [
+          { "id": "13.1", "title": "Model Predictive Control", "path": "modules/13-advanced-control/01-mpc/" },
+          { "id": "13.2", "title": "Reinforcement learning for control", "path": "modules/13-advanced-control/02-reinforcement-learning/" },
+          { "id": "13.3", "title": "Imitation learning", "path": "modules/13-advanced-control/03-imitation-learning/" }
+        ]},
+        { "id": "14", "title": "Robotics Software in Practice", "lessons": [
+          { "id": "14.1", "title": "ROS 2 concepts", "path": "modules/14-software/01-ros2-concepts/" },
+          { "id": "14.2", "title": "Course algorithms as ROS 2 nodes", "path": "modules/14-software/02-ros2-nodes/" },
+          { "id": "14.3", "title": "Multi-robot systems", "path": "modules/14-software/03-multi-robot/" }
+        ]},
+        { "id": "15", "title": "Capstone", "lessons": [
+          { "id": "15.1", "title": "Autonomous mobile manipulator", "path": "modules/15-capstone/01-mobile-manipulator/" }
+        ]}
+      ]
+    }
+  ]
+}

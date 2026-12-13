@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redundancy Lab · Lesson 3.3</title>
+  <link rel="stylesheet" href="../../../assets/css/tool.css">
+  <style>
+    .small { font-size: .8rem !important; color: var(--ink-3) !important; }
+    .chart { width: 100%; height: 120px; display: block; background: var(--paper-2); border-radius: 8px; margin: .4rem 0; }
+    .key { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .78rem; color: var(--ink-2); margin: .3rem 0; }
+    .key i { display: inline-block; width: .9rem; height: .3rem; border-radius: 2px; margin-right: .3rem; vertical-align: 2px; }
+    .grp { font-size: .78rem; color: var(--ink-3); margin: .5rem 0 .1rem; }
+    .mat td { min-width: 2.6rem; font-size: .74rem; }
+    .lims { display: grid; grid-template-columns: 1.6rem 1fr 3.4rem; gap: .25rem .5rem; align-items: center; font-size: .78rem; margin: .4rem 0; }
+    .lims .rail { position: relative; height: .55rem; background: var(--paper-2); border-radius: 4px; border: 1px solid var(--line, #d6dae0); }
+    .lims .rail b { position: absolute; top: -.25rem; width: 3px; height: 1.05rem; margin-left: -1.5px; border-radius: 2px; background: #2457d6; }
+    .lims .rail b.out { background: #d1242f; }
+    .lims .rail i { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: #9aa2ad; }
+    .lims span.v { text-align: right; font-variant-numeric: tabular-nums; }
+    table.cmp { width: 100%; border-collapse: collapse; font-size: .78rem; margin: .4rem 0; }
+    table.cmp th, table.cmp td { padding: .2rem .3rem; text-align: right; border-bottom: 1px solid var(--line, #e2e5ea); }
+    table.cmp th:first-child, table.cmp td:first-child { text-align: left; }
+    table.cmp tr.sel td { background: rgba(36, 87, 214, .08); font-weight: 600; }
+    table.cmp tr { cursor: pointer; }
+    .yes { color: #1f883d; } .no { color: #d1242f; }
+  </style>
+</head>
+<body>
+  <div class="tool">
+    <header class="tool-head">
+      <h1>Redundancy Lab</h1>
+      <div id="tabs"></div>
+      <span class="hint" id="hint"></span>
+    </header>
+    <div class="tool-body">
+      <div class="stage-wrap">
+        <canvas id="stage" aria-label="Interactive damped least squares, null space and joint limits"></canvas>
+        <div class="stage-caption" id="caption"></div>
+      </div>
+      <aside class="panel" id="panel"></aside>
+    </div>
+  </div>
+  <script type="module" src="tool.js"></script>
+</body>
+</html>
