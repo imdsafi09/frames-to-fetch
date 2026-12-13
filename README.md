@@ -150,12 +150,6 @@ Want to add a lesson? See [CONTRIBUTING.md](CONTRIBUTING.md) for the lesson temp
 
 ---
 
-## Publishing
-
-1. Create a GitHub repository named `frames-to-fetch` and push this folder to it.
-2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**. The workflow in `.github/workflows/pages.yml` deploys the site on every push to `main`.
-3. If you publish your own copy, replace `imdsafi09` in this README and in Lesson 0.2 with your GitHub username.
-
 ## License
 
 - Code (`*.py`, `*.js`, `*.html`, `*.css`): [MIT](LICENSE)
