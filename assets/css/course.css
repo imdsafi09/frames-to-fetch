@@ -47,8 +47,10 @@ a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset:
 .topbar a.gh { color: var(--ink-2); text-decoration: none; }
 
 /* ---------- home ---------- */
-.hero { max-width: 64rem; margin: 0 auto; padding: 4rem 1.25rem 2rem; }
+.hero { max-width: 64rem; margin: 0 auto; padding: 1.75rem 1.25rem 2rem; }
 .hero h1 { font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.15; margin: 0 0 .75rem; letter-spacing: -.01em; }
+.hero .cover { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; margin-bottom: 1.5rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .hero p { font-size: 1.15rem; color: var(--ink-2); max-width: 40rem; margin: 0; }
 .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin-top: 2rem; }
 .pillar { border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; background: var(--paper-2); }

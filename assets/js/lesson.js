@@ -16,7 +16,7 @@ addStylesheet("https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css");
 
 document.body.innerHTML = `
   <header class="topbar">
-    <a class="brand" href="${ROOT.href}">Robotics: From Frames to Autonomy</a>
+    <a class="brand" href="${ROOT.href}">Frames to Fetch</a>
     <span class="crumb" id="crumb"></span>
     <span class="spacer"></span>
   </header>
@@ -45,7 +45,7 @@ async function main() {
   addHeadingAnchors(lessonEl);
 
   const h1 = lessonEl.querySelector("h1");
-  if (h1) document.title = `${h1.textContent} · Robotics: From Frames to Autonomy`;
+  if (h1) document.title = `${h1.textContent} · Frames to Fetch`;
 
   if (course) addNavigation(lessonEl, course);
 

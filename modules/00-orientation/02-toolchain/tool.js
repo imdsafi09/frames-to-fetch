@@ -52,8 +52,8 @@ function steps() {
   return { prompt, list: [
     { cmd: `${py} --version`, out: ["Python 3.12.10"], what: "Checks that Python is installed, and which version. The course needs 3.10 or newer.",
       fail: win ? "\"py is not recognized\": install Python from python.org and tick \"Add python.exe to PATH\"." : "\"command not found\": install Python 3 (python.org on macOS; sudo apt install python3 python3-venv on Ubuntu)." },
-    { cmd: "git clone https://github.com/imdsafi09/robotics-course.git", out: ["Cloning into 'robotics-course'...", "done."], what: "Downloads the course. Without Git, download the ZIP from GitHub and unzip it instead.", fail: "\"git is not recognized\": install Git, or use the ZIP." },
-    { cmd: "cd robotics-course", out: [], what: "Every command in the course runs from this folder: the one with requirements.txt in it.", fail: "Check the folder name; if you unzipped, it may be robotics-course-main." },
+    { cmd: "git clone https://github.com/imdsafi09/frames-to-fetch.git", out: ["Cloning into 'frames-to-fetch'...", "done."], what: "Downloads the course. Without Git, download the ZIP from GitHub and unzip it instead.", fail: "\"git is not recognized\": install Git, or use the ZIP." },
+    { cmd: "cd frames-to-fetch", out: [], what: "Every command in the course runs from this folder: the one with requirements.txt in it.", fail: "Check the folder name; if you unzipped, it may be frames-to-fetch-main." },
     { cmd: `${py} -m venv .venv`, out: [], what: "Creates a virtual environment: a private Python in the .venv folder, so the course's packages don't touch anything else.", fail: win ? "Nothing to fix usually; if it fails, reinstall Python with the default options." : "On Ubuntu/Debian: sudo apt install python3-venv, then try again." },
     { cmd: act, out: [], what: "Activates it: from now on, python and pip in this terminal mean the environment's. The prompt gains (.venv). Needed in every new terminal.",
       fail: ps ? "\"running scripts is disabled\": run Set-ExecutionPolicy -Scope CurrentUser RemoteSigned once, or skip activating and use .venv\\Scripts\\python.exe instead of python." : "Make sure you are in the course folder and that .venv exists." },
@@ -92,7 +92,7 @@ function draw1(s) {
   const { prompt, list } = steps(), lines = [];
   list.forEach((st, i) => {
     const pre = i >= 4 ? (S1.os === 0 ? "(.venv) " : "(.venv) ") : "";
-    const pr = i >= 3 ? prompt.replace("\\Users\\you>", "\\Users\\you\\robotics-course>").replace("~ %", "robotics-course %") : prompt;
+    const pr = i >= 3 ? prompt.replace("\\Users\\you>", "\\Users\\you\\frames-to-fetch>").replace("~ %", "frames-to-fetch %") : prompt;
     lines.push([`${pre}${pr} ${st.cmd}`, TERM_GREEN, i]);
     st.out.forEach((o) => lines.push([o, /failed/.test(o) ? TERM_YEL : TERM_DIM]));
   });

@@ -1,6 +1,6 @@
 # 14.2 Moving the course's algorithms into ROS 2 nodes
 
-Lesson 14.1 showed how ROS 2 connects programs. This lesson builds the programs: a real ROS 2 package, `robocourse`, in [`ros2_ws/src/robocourse`](https://github.com/imdsafi09/robotics-course/tree/main/modules/14-software/02-ros2-nodes/ros2_ws/src/robocourse). It turns algorithms from earlier lessons into nodes:
+Lesson 14.1 showed how ROS 2 connects programs. This lesson builds the programs: a real ROS 2 package, `robocourse`, in [`ros2_ws/src/robocourse`](https://github.com/imdsafi09/frames-to-fetch/tree/main/modules/14-software/02-ros2-nodes/ros2_ws/src/robocourse). It turns algorithms from earlier lessons into nodes:
 - wheel odometry from Lesson 8.3;
 - A* from Lesson 11.2 on an occupancy grid;
 - pure pursuit from Lesson 8.4.

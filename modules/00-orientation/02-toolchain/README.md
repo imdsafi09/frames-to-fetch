@@ -27,8 +27,8 @@ On Windows, tick **"Add python.exe to PATH"** in the installer. You can also use
 ## 2. Get the course
 
 ```bash
-git clone https://github.com/imdsafi09/robotics-course.git
-cd robotics-course
+git clone https://github.com/imdsafi09/frames-to-fetch.git
+cd frames-to-fetch
 ```
 
 Without Git, download the repository as a ZIP from its GitHub page, unzip it, and open a terminal in the unzipped folder. Every command in the course is run from this folder, the one that contains `requirements.txt`.

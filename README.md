@@ -1,12 +1,14 @@
-# Robotics: From Frames to Autonomy
+# Frames to Fetch
 
-An open robotics course that goes from coordinate frames to autonomous mobile manipulation. Each lesson has three parts:
+![A robot beside a table in a two-room flat, its arm on a red object, with its route from a coordinate frame at the dock drawn on the map it built](assets/img/banner.png)
+
+An open robotics course that starts with one coordinate frame and ends with a robot that maps a flat it has never seen, plans its way and reaches for an object with its arm. Each of the 58 lessons has three parts:
 
 1. **Theory**: derivations written for engineering students. Linear algebra and calculus are assumed.
 2. **Interactive tools**: animated explainers in the browser. Drag a frame, tune a controller, watch a planner grow, and see the idea instead of only reading it.
 3. **Simulation & exercises**: Python code that applies the idea to a robot task, plus exercises that `pytest` checks automatically.
 
-🌐 **Course website:** [imdsafi09.github.io/robotics-course](https://imdsafi09.github.io/robotics-course/)
+🌐 **Course website:** [imdsafi09.github.io/frames-to-fetch](https://imdsafi09.github.io/frames-to-fetch/)
 
 📚 **Full syllabus:** [SYLLABUS.md](SYLLABUS.md)
 
@@ -92,8 +94,8 @@ Open the course website and pick a lesson. The theory and interactive tools run 
 You need Python 3.10 or newer. New to Python or to virtual environments? [Lesson 0.2](modules/00-orientation/02-toolchain/) walks through every step on Windows, macOS and Linux, and its check script tells you when everything works.
 
 ```bash
-git clone https://github.com/imdsafi09/robotics-course.git
-cd robotics-course
+git clone https://github.com/imdsafi09/frames-to-fetch.git
+cd frames-to-fetch
 python -m venv .venv
 # Windows:      .venv\Scripts\activate
 # macOS/Linux:  source .venv/bin/activate
@@ -123,7 +125,7 @@ python -m http.server 8000
 ## Repository layout
 
 ```
-robotics-course/
+frames-to-fetch/
 ├── index.html                 # course home page (GitHub Pages)
 ├── assets/
 │   ├── course.json            # module/lesson manifest: drives navigation
@@ -150,7 +152,7 @@ Want to add a lesson? See [CONTRIBUTING.md](CONTRIBUTING.md) for the lesson temp
 
 ## Publishing
 
-1. Create a GitHub repository named `robotics-course` and push this folder to it.
+1. Create a GitHub repository named `frames-to-fetch` and push this folder to it.
 2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**. The workflow in `.github/workflows/pages.yml` deploys the site on every push to `main`.
 3. If you publish your own copy, replace `imdsafi09` in this README and in Lesson 0.2 with your GitHub username.
 

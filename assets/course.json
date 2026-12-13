@@ -1,6 +1,6 @@
 {
-  "title": "Robotics: From Frames to Autonomy",
-  "tagline": "Theory, interactive tools and simulations, from coordinate frames to autonomous mobile manipulation.",
+  "title": "Frames to Fetch",
+  "tagline": "An open robotics course that starts with one coordinate frame and ends with a robot that maps a flat, plans its way and reaches for an object. Theory, interactive tools and simulations at every step.",
   "parts": [
     {
       "title": "Part I: Foundations",
