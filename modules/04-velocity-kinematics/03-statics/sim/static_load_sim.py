@@ -138,6 +138,9 @@ def ik(Td, q):
         if np.linalg.norm(e) < 1e-12:
             break
         q = q + np.linalg.solve(jacobian(q), e)
+    else:
+        if np.linalg.norm(e) > 1e-9:
+            raise ValueError("inverse kinematics did not converge: is the target out of reach?")
     return q
 
 
@@ -169,7 +172,7 @@ def run(args):
 
     # 2. reaching out -----------------------------------------------------------------
     T0 = frames(READY)[-1]
-    reaches = np.round(np.arange(0.30, 0.86, 0.05), 2)
+    reaches = np.r_[np.round(np.arange(0.30, 0.81, 0.05), 2), 0.83]      # with the gripper down the arm ends at 0.84 m
     rows, Q = [], []
     q = READY.copy()
     base_xy = T0[:3, 3].copy()

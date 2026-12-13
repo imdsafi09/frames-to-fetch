@@ -110,9 +110,9 @@ So an arm stretched out flat works hardest and an arm pointing straight up rests
 | 0.55 m | −21.2 N·m | 24.4 kg | joint 2 (shoulder) |
 | 0.65 m | −30.2 N·m | 19.1 kg | joint 2 |
 | 0.75 m | −39.1 N·m | 15.2 kg | joint 2 |
-| 0.85 m | −50.0 N·m | 12.3 kg | joint 2 |
+| 0.83 m | −47.2 N·m | 12.7 kg | joint 2 |
 
-Close in, the elbow sets the limit. From about 0.5 m out the shoulder does, and the payload falls steadily because every kilogram hangs on a longer lever. These are **static** numbers. A datasheet's rated payload is lower (this is a 5 kg-class arm) because the motors also need torque to accelerate the load and the arm (Module 5), with a safety margin on top.
+Close in, the elbow sets the limit. From about 0.5 m out the shoulder does, and the payload falls steadily because every kilogram hangs on a longer lever. With the gripper pointing down, the arm can reach no further than 0.84 m. These are **static** numbers. A datasheet's rated payload is lower (this is a 5 kg-class arm) because the motors also need torque to accelerate the load and the arm (Module 5), with a safety margin on top.
 
 That's why a robot's datasheet gives its rated payload together with a **load diagram**: the payload is rated at a certain distance of its centre of mass from the flange and from the base, and drops beyond it. Holding torques also cost energy for as long as they last, which is why many arms have brakes that hold the pose when stopped.
 
@@ -128,7 +128,7 @@ $$
 
 Over all directions these limits draw a polygon (a polytope in 3D): each joint contributes a strip $\lvert (J^T F)_i\rvert \le \tau_{\max,i}$, and the forces the arm can make are where all the strips overlap. The force ellipse of Lesson 4.2 is the smooth version of the same idea, for a limit on the total torque instead of each joint's. Along a lost direction at a singularity a strip has infinite width, and $f_{\max} = \infty$: the structure takes it, until something bends or breaks.
 
-Gravity uses part of every joint's budget before the tool pushes at all. Holding 5 kg with the gripper pointing down, the simulation's arm can push straight down with 360 N anywhere out to 0.55 m, then less and less: 290 N at 0.85 m.
+Gravity uses part of every joint's budget before the tool pushes at all. Holding 5 kg with the gripper pointing down, the simulation's arm can push straight down with 360 N anywhere out to 0.55 m, then less and less: 289 N at 0.83 m.
 
 ---
 
@@ -224,7 +224,7 @@ Joint 1 turns about the vertical $z$ axis. Its torque is the moment of the weigh
 <details>
 <summary>4. To push hard on a surface below it, should a robot stretch its arm out or bring the tool close to its base?</summary>
 
-Close in, with the shoulder and elbow bent so that the push passes near their axes: short moment arms mean small torques, and gravity's share of the budget is smaller too. The simulation's downward push falls from 360 N to 290 N as the reach grows from 0.55 to 0.85 m. The exception is a push along a nearly stretched arm, which the links carry, but that's next to a singularity, where the arm can't move or correct its position well.
+Close in, with the shoulder and elbow bent so that the push passes near their axes: short moment arms mean small torques, and gravity's share of the budget is smaller too. The simulation's downward push falls from 360 N to 289 N as the reach grows from 0.55 to 0.83 m. The exception is a push along a nearly stretched arm, which the links carry, but that's next to a singularity, where the arm can't move or correct its position well.
 
 </details>
 
